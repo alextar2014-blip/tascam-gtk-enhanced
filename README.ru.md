@@ -1,5 +1,7 @@
 # Tascam GTK Enhanced
 
+[Скачать для Debian 13 amd64 (.deb)](https://github.com/alextar2014-blip/tascam-gtk-enhanced/releases/download/v0.1.0-beta.1/tascam-gtk-enhanced_0.1.0.beta1_amd64.deb) · [Описание выпуска и исходники](https://github.com/alextar2014-blip/tascam-gtk-enhanced/releases/tag/v0.1.0-beta.1) · [Контрольные суммы SHA-256](https://github.com/alextar2014-blip/tascam-gtk-enhanced/releases/download/v0.1.0-beta.1/SHA256SUMS.txt)
+
 **Панель управления TASCAM US-16x08 для Linux** · 0.1.0, бета 1 · [English](README.md)
 
 В одном окне видны 16 каналов, эквалайзер и компрессор выбранного входа, уровни сигнала и маршрутизация восьми выходов. Программа управляет аппаратным микшером через ALSA. Записью звука по-прежнему занимается ваша DAW.
@@ -27,9 +29,9 @@ make -j2
 | Вариант | Установка | Удаление |
 | --- | --- | --- |
 | Для текущего пользователя после сборки | `make install` | `make uninstall` из папки с исходниками |
-| Готовый пакет Debian 13 amd64 | `sudo apt install ./tascam-gtk-enhanced_0.1.0~beta1_amd64.deb` | `sudo apt remove tascam-gtk-enhanced` |
+| Готовый пакет Debian 13 amd64 | `sudo apt install ./tascam-gtk-enhanced_0.1.0.beta1_amd64.deb` | `sudo apt remove tascam-gtk-enhanced` |
 
-Чтобы собрать пакет самостоятельно, после команды `make` в Debian 13 amd64 выполните `python3 -I -B packaging/debian.py`. Пакет появится в папке `build/`. Команду установки пакета запускайте из папки, где он лежит.
+Чтобы собрать пакет самостоятельно, после команды `make` в Debian 13 amd64 выполните `python3 -I -B packaging/debian.py`. Пакет появится в папке `build/`. Для установки собранного вами пакета выполните в этой папке `sudo apt install ./tascam-gtk-enhanced_0.1.0~beta1_amd64.deb`. В имени файла, скачанного с GitHub, вместо тильды стоит точка.
 
 В меню приложений появится **Tascam GTK Enhanced**. Если оболочка поддерживает действия ярлыка, там же будут доступны деморежим и режим просмотра. При личной установке путь по умолчанию — `~/.local/share/tascam-gtk-enhanced/tascam-gtk-enhanced`. При установке пакета — `/usr/bin/tascam-gtk-enhanced`.
 

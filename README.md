@@ -1,5 +1,7 @@
 # Tascam GTK Enhanced
 
+[Download Debian 13 amd64 (.deb)](https://github.com/alextar2014-blip/tascam-gtk-enhanced/releases/download/v0.1.0-beta.1/tascam-gtk-enhanced_0.1.0.beta1_amd64.deb) · [Release notes and source](https://github.com/alextar2014-blip/tascam-gtk-enhanced/releases/tag/v0.1.0-beta.1) · [SHA-256 checksums](https://github.com/alextar2014-blip/tascam-gtk-enhanced/releases/download/v0.1.0-beta.1/SHA256SUMS.txt)
+
 **A Linux control panel for the TASCAM US-16x08** · 0.1.0 beta 1 · [Русская версия](README.ru.md)
 
 Select an input to see its EQ and compressor alongside all sixteen channel strips. Adjust the hardware mixer, monitor levels and route the eight outputs from one window. The application uses ALSA mixer controls. Audio stays in the interface and your recording software.
@@ -27,9 +29,9 @@ Choose one method. A personal installation takes precedence over a system shortc
 | Method | Install | Remove |
 | --- | --- | --- |
 | Current user, after building | `make install` | `make uninstall` from the source directory |
-| Debian 13 amd64, local package | `sudo apt install ./tascam-gtk-enhanced_0.1.0~beta1_amd64.deb` | `sudo apt remove tascam-gtk-enhanced` |
+| Debian 13 amd64, local package | `sudo apt install ./tascam-gtk-enhanced_0.1.0.beta1_amd64.deb` | `sudo apt remove tascam-gtk-enhanced` |
 
-To produce the Debian package yourself, run `python3 -I -B packaging/debian.py` after building on Debian 13 amd64. The file appears in `build/`. Run the installation command from the directory containing the package.
+To produce the Debian package yourself, run `python3 -I -B packaging/debian.py` after building on Debian 13 amd64. The file appears in `build/`. To install a locally built package, run `sudo apt install ./tascam-gtk-enhanced_0.1.0~beta1_amd64.deb` from that directory. GitHub changes the tilde in the download name to a dot.
 
 Look for **Tascam GTK Enhanced** in your applications menu. The shortcut includes Demo and Read-only actions on desktops that support them. The per-user executable is at `~/.local/share/tascam-gtk-enhanced/tascam-gtk-enhanced` by default. The Debian package installs `/usr/bin/tascam-gtk-enhanced`.
 
