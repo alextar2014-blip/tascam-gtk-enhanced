@@ -1,0 +1,107 @@
+#!/usr/bin/python3 -I
+"""Start the mixer with its local schema and a private ALSA snapshot."""
+import argparse
+import ctypes
+import datetime
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+DEVICE = Path("/proc/asound/US16x08/usbid")
+VERSION = "0.1.0-beta.1"
+CARD = "US16x08"
+CONTROLS = (CARD, "Line Out Route", "Line Volume", "Compressor",
+            "Master Volume", "EQ Switch", "Mute Switch")
+
+
+def snapshot(folder, command):
+    folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+    target = folder / f"{CARD}-{datetime.date.today()}.state"
+    if target.is_file() and all(key in target.read_text(errors="replace") for key in CONTROLS):
+        return target
+    with tempfile.TemporaryDirectory(dir=folder) as tmp:
+        path = Path(tmp) / "backup.state"
+        subprocess.run([command, "-L", "-U", "-f", path, "store", CARD],
+                       check=True, timeout=15, capture_output=True)
+        data = path.read_text(errors="replace")
+        if not all(key in data for key in CONTROLS):
+            raise ValueError("Incomplete US-16x08 mixer snapshot")
+        # Never overwrite an existing backup, including a partial one.
+        if target.exists():
+            target = folder / f"{CARD}-{datetime.datetime.now():%Y-%m-%d-%H%M%S-%f}.state"
+        os.link(path, target)
+    return target
+
+
+def error(message):
+    print(message, file=sys.stderr)
+    if os.getenv("DISPLAY") or os.getenv("WAYLAND_DISPLAY"):
+        try:
+            gtk = ctypes.CDLL("libgtk-3.so.0")
+            if gtk.gtk_init_check(None, None):
+                gtk.gtk_message_dialog_new.restype = ctypes.c_void_p
+                dialog = ctypes.c_void_p(gtk.gtk_message_dialog_new(
+                    None, 0, 3, 2, b"%s", message.encode("utf-8")))
+                gtk.gtk_dialog_run(dialog)
+                gtk.gtk_widget_destroy(dialog)
+        except OSError:
+            pass
+    raise SystemExit(1)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Tascam GTK Enhanced · US-16x08")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--demo", action="store_true", help="Use simulated meters without ALSA")
+    modes.add_argument("--read-only", action="store_true", help="Monitor without writing controls")
+    parser.add_argument("--scale", choices=["100", "125", "150", "200"])
+    parser.add_argument("--language", choices=["en", "ru"])
+    parser.add_argument("--version", action="version", version="Tascam GTK Enhanced " + VERSION)
+    args = parser.parse_args()
+    lang = args.language or os.getenv("LC_ALL") or os.getenv("LC_MESSAGES") or os.getenv("LANG", "")
+    def tr(en, ru):
+        return ru if lang.startswith("ru") else en
+
+    os.umask(0o077)
+    for key in ("TGE_DEMO", "TGE_READ_ONLY", "TGE_SCALE", "TGE_LANGUAGE"):
+        os.environ.pop(key, None)
+    if args.scale:
+        os.environ["TGE_SCALE"] = args.scale
+    if args.language:
+        os.environ["TGE_LANGUAGE"] = args.language
+    binary = ROOT / "build/mixer"
+    if not os.access(binary, os.X_OK) or not (ROOT / "data/gschemas.compiled").is_file():
+        error(tr("Build the app with make first.", "Сначала соберите программу командой make."))
+    if args.demo:
+        os.environ["TGE_DEMO"] = "1"
+    else:
+        try:
+            connected = DEVICE.read_text().strip().lower() == "0644:8047"
+        except OSError:
+            connected = False
+        if not connected:
+            error(tr("Connect a US-16x08 with ALSA ID US16x08, or use --demo.",
+                     "Подключите US-16x08 с именем ALSA US16x08 или запустите программу с --demo."))
+        if args.read_only:
+            os.environ["TGE_READ_ONLY"] = "1"
+        else:
+            exe = shutil.which("alsactl") or "/usr/sbin/alsactl"
+            parent = Path(os.getenv("XDG_STATE_HOME") or Path.home() / ".local/state")
+            try:
+                backup = snapshot(parent / "tascam-gtk-enhanced", exe)
+                print("ALSA backup", backup, flush=True)
+            except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                error(tr("Backup failed. Check alsa-utils and ALSA access or use --read-only.",
+                         "Не удалось создать копию. Проверьте alsa-utils и доступ к ALSA или запустите с --read-only.") + "\n" + str(exc))
+    os.chdir(ROOT)
+    os.environ["GSETTINGS_SCHEMA_DIR"] = str(ROOT / "data")
+    os.execv(binary, ["tascam-gtk-enhanced"])
+
+
+if __name__ == "__main__":
+    main()
+
