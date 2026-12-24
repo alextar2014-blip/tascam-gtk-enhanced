@@ -1,0 +1,7 @@
+/build/
+/data/gschemas.compiled
+/data/style-*.css
+__pycache__/
+*.pyc
+.DS_Store
+*.state
