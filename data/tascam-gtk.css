@@ -1,0 +1,177 @@
+/*
+  Copyright 2017 Detlef Urban <onkel@paraair.de>
+
+  Permission to use, copy, modify, and/or distribute this software for any
+  purpose with or without fee is hereby granted, provided that the above
+  copyright notice and this permission notice appear in all copies.
+
+  THIS SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ */
+ 
+#o-dial {
+    background-color: rgb(255,0,0);
+    color:            rgb(0,0,255);
+}
+
+#eq_high_gain {
+    color:            rgb(128,140,255);
+}
+
+#OMainWnd {
+    background-color: rgb(50,50,50);
+    color: rgb(228,228,228);
+}
+
+#mute-button, #solo-button, #phase-button, #comp-button, #eq-button, #link-button, #dsp-active {
+    background-image: -gtk-gradient (linear,
+        left top,
+        left bottom,
+        from (rgb(55,55,55)),
+        color-stop (0.5, darker (rgb(75,75,75))),
+        to (rgb(75,75,75)));
+    background-color: rgb(55,55,55);
+    color: rgb(228,228,228);
+    border-top-width: 0;
+    border-color: rgb(55,55,55);
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 0;
+    font-size: 75%;
+}
+#mute-button:checked {
+    background-image: -gtk-gradient (linear,
+        left top,
+        left bottom,
+        from (rgb(255,255,80)),
+        color-stop (.5, lighter (rgb(255,255,255))),
+        to (rgb(255,255,80)));
+    color: rgb(55,55,55);
+}
+#solo-button:checked {
+    background-image: -gtk-gradient (linear,
+        left top,
+        left bottom,
+        from (rgb(0,255,80)),
+        color-stop (0.5, lighter (rgb(80,255,160))),
+        to (rgb(0,255,80)));
+    color: rgb(55,55,55);
+}
+#phase-button:checked {
+    background-image: -gtk-gradient (linear,
+        left top,
+        left bottom,
+        from (rgb(160,255,255)),
+        color-stop (0.5, lighter (rgb(255,255,255))),
+        to (rgb(160,255,255)));
+    color: rgb(55,55,55);
+}
+#comp-button:checked {
+    background-image: -gtk-gradient (linear,
+        left top,
+        left bottom,
+        from (rgb(255,153,153)),
+        color-stop (0.5, lighter (rgb(255,213,213))),
+        to (rgb(255,153,153)));
+    color: rgb(55,55,55);
+}
+#eq-button:checked {
+    background-image: -gtk-gradient (linear,
+        left top,
+        left bottom,
+        from (rgb(128,145,255)),
+        color-stop (0.5, lighter (rgb(145,175,255))),
+        to (rgb(128,145,255)));
+    color: rgb(55,55,55);
+}
+#link-button:checked {
+    background-image: -gtk-gradient (linear,
+        left top,
+        left bottom,
+        from (rgb(255,208,85)),
+        color-stop (0.5, lighter (rgb(255,228,105))),
+        to (rgb(255,208,85)));
+    color: rgb(55,55,55);
+}
+#dsp-active:checked {
+    background-image: -gtk-gradient (linear,
+        left top,
+        left bottom,
+        from (rgb(208,208,208)),
+        color-stop (0.5, lighter (rgb(255,255,255))),
+        to (rgb(208,208,208)));
+    color: rgb(55,55,55);
+}
+#fader {
+    font-size: 70%;
+}
+#db-label {
+    font-size: 80%;
+    color: rgb(0,255,0);
+}
+#route * {
+    background-color: rgb(55,55,55);
+    color: rgb(228,228,228);
+    color: rgb(228,228,228);
+    border-color: rgb(55,55,55);
+    border-width: 0px;
+    border-style: solid;
+    border-radius: 0;
+    outline-offset: 0px;
+    font-size: 90%;
+
+}
+
+.separator {
+    color: rgb(32,32,32);
+}
+#OMainWnd button { min-height: 34px; min-width: 24px; padding: 3px 8px; }
+#OMainWnd #route * { font-size: 1em; }
+#OMainWnd scale slider { min-width: 26px; min-height: 26px; }
+#OMainWnd scale trough { min-width: 6px; }
+#OMainWnd #route button { min-height: 42px; }
+
+#brushed {background-image:linear-gradient(to bottom,#b0b1b5,#76777b); padding:4px 14px 0;}
+#mixer-tab {background:#08090b; font-size: 17px; color:#f8f8fb; padding:6px 45px; font-weight:bold; border-radius:4px 4px 0 0;}
+#model {color:#fff;font-size:19px;font-weight:bold;text-shadow:0 1px 2px #111;letter-spacing:1px;}
+#OMainWnd.panel, #OMainWnd.panel viewport {background:#050608; color:#eee;}
+#OMainWnd.panel #rack {background-image:linear-gradient(#28282a,#131418);border:2px solid #7998a8; border-radius:4px; padding:8px 16px; margin:12px 8px 9px;}
+#section,#master-label {font-size:17px;font-weight:bold;color:#f1f1f1;letter-spacing:1px;padding:4px;}
+#OMainWnd.panel #strip, #OMainWnd.panel #master {background-image:linear-gradient(#303031,#212124 63%,#070709);border:1px solid #414145; border-radius:4px 4px 0 0; padding:7px 3px 4px; margin:0 1px;}
+#OMainWnd.panel #strip.chosen {background-image:linear-gradient(#264998,#162456 72%,#0a142d); border-color:#477ddc;}
+#OMainWnd.panel #strip separator {background:transparent;}
+#OMainWnd.panel button {
+ background-image:linear-gradient(#e3e3e2,#b0b0b2 54%,#929294);
+ color:#161619; font-family:"DejaVu Sans"; font-weight:bold; font-size:15px;
+ text-shadow:none;box-shadow:inset 0 1px rgba(255,255,255,0.5);
+ border:1px solid #070708; border-radius:4px; min-height:26px;
+ margin:2px 3px; padding:1px 5px;
+}
+#OMainWnd.panel button:not(:disabled):hover {border-color:#9eeafd;box-shadow:inset 0 0 0 1px #fff;}
+#OMainWnd.panel button:disabled {color:#727276;opacity:.72;}
+#OMainWnd.panel #dsp-active {font-size:16px; min-width:94px; margin-bottom:6px;}
+#OMainWnd.panel #solo-button {margin-top:10px;}
+#OMainWnd.panel #link-button {margin:3px 20px 10px;}
+#OMainWnd.panel button:checked {background-image:linear-gradient(#cdffff,#56d4f5 55%,#a1f4ff);color:#00111a;}
+#OMainWnd.panel #mute-button:checked, #OMainWnd.panel #link-button:checked, #OMainWnd.panel #solo-button:checked, #OMainWnd.panel #dsp-active:checked {background-image:linear-gradient(#fff9ba,#ffde56 55%,#fdf495);color:#171409;}
+#OMainWnd.panel #route button {min-height:39px;min-width:144px; font-size:16px; color:#eee; border:1px solid #515359; background-image:linear-gradient(#343538,#171719);box-shadow:none;}
+#OMainWnd.panel #route * {background-color:transparent; color:#ececec;}
+#OMainWnd.panel scale {padding: 20px 13px 20px 2px; min-height:235px;}
+#OMainWnd.panel scale trough, #OMainWnd.panel scale highlight {min-width:3px;background:#a5a6a7;box-shadow:none;border:1px solid #050506;border-radius:1px;}
+#OMainWnd.panel scale slider {min-width:29px;min-height:42px;border-radius:2px;margin:-20px -14px;box-shadow:0 2px 4px 2px #050506;border:1px solid #0a0a0b;
+background-image:linear-gradient(#fafafa,#7f8084 9%,#f0f0ef 28%,#fff 45%,#202020 46%,#0a0a0a 54%,#fff 55%,#d1d1d1 75%,#6e6f73 92%,#ddd);}
+#OMainWnd.panel #master scale slider {background-image:linear-gradient(#ffa2a0,#811219 10%,#ee3939 39%,#ff7b76 46%,#fff 46%,#fff 54%,#ff7b76 54%,#dc2f31 66%,#8d161c 92%,#f78d8c);}
+#OMainWnd.panel scale mark indicator {min-width:14px; min-height:1px; color:#a5a5a8;background:#a5a5a8;}
+#OMainWnd.panel #db-label {font: 17px "DejaVu Sans Mono"; background:#020203; color:#ffea82; margin:7px 3px 0; padding:3px; border:1px solid #55565a;}
+#OMainWnd.panel #master {margin-left:7px;padding:8px;}
+#OMainWnd.panel #master-label {padding:10px 0;}
+
+#OMainWnd.panel #strip scale {padding-left:12px;}
+#OMainWnd.panel #master scale {padding-left:15px;}
+#OMainWnd.panel #rack #section {font-size:16px;}
+#OMainWnd.panel #strip #fader {margin-left:7px;}

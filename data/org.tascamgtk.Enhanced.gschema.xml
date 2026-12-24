@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<schemalist>
+  <schema path="/org/tascamgtk/enhanced/" id="org.tascamgtk.Enhanced">
+    <key name="view-compact" type="b">
+      <default>true</default>
+      <summary>Show one processor section above the mixer</summary>
+    </key>
+    <key name="scale" type="i">
+      <default>150</default>
+      <summary>Interface scale in percent</summary>
+    </key>
+    <key name="language" type="s">
+      <default>''</default>
+      <summary>Language override (en, ru or empty for automatic)</summary>
+    </key>
+  </schema>
+</schemalist>
