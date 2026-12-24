@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Tascam GTK Enhanced
+Comment=US-16x08 DSP mixer for Linux
+Comment[ru]=Панель микшера US-16x08 для Linux
+Exec=@EXEC@
+Icon=@ICON@
+Terminal=false
+StartupWMClass=Tascam-gtk-enhanced
+Categories=AudioVideo;Audio;Mixer;GTK;
+Actions=Demo;Monitor;
+
+[Desktop Action Demo]
+Name=Demo without hardware
+Name[ru]=Демо без звуковой карты
+Exec=@EXEC@ --demo
+
+[Desktop Action Monitor]
+Name=Read-only monitoring
+Name[ru]=Только просмотр
+Exec=@EXEC@ --read-only
+
